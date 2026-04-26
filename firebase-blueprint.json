@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role-based access and verification status",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "owner", "customer"] },
+        "phone": { "type": "string" },
+        "cnicStatus": { "type": "string", "enum": ["none", "pending", "verified", "rejected"] },
+        "cnicFront": { "type": "string" },
+        "cnicBack": { "type": "string" },
+        "blueTick": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Car": {
+      "title": "Car",
+      "description": "Car listing created by owners",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "year": { "type": "number" },
+        "pricePerDay": { "type": "number" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["available", "rented", "maintenance"] },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "pricePerDay"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Car rental booking record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "carId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "totalAmount": { "type": "number" },
+        "advancePaid": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "pickupLocation": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "paymentScreenshot": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["carId", "ownerId", "customerId", "totalAmount"]
+    },
+    "AppSettings": {
+      "title": "App Settings",
+      "description": "Global configuration managed by admin",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "easypaisaNumber": { "type": "string" },
+        "commissionRate": { "type": "number" },
+        "supportContact": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "cars/{carId}": {
+      "schema": "Car",
+      "description": "Car listings"
+    },
+    "bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Rental bookings"
+    },
+    "settings/global": {
+      "schema": "AppSettings",
+      "description": "Global app settings"
+    }
+  }
+}

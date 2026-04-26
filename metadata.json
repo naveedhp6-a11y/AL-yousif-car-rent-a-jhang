@@ -1,0 +1,6 @@
+{
+  "name": "Al Yousif Rent a Car",
+  "description": "Premium multi-vendor car rental service in Jhang with secure identity verification and location tracking.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["Multi-role access control", "Google Maps integration", "Identity verification system", "Advance payment processing"]
+}
